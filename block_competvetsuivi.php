@@ -13,6 +13,7 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
 /**
  * Compet Vet Suivi Block
  *
@@ -24,8 +25,6 @@
 use local_competvetsuivi\matrix\matrix;
 use local_competvetsuivi\ueutils;
 use local_competvetsuivi\utils;
-
-defined('MOODLE_INTERNAL') || die();
 /**
  * Compet Vet Suivi Block
  *
@@ -34,7 +33,6 @@ defined('MOODLE_INTERNAL') || die();
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_competvetsuivi extends block_base {
-
     /**
      * General intialiser
      * @throws coding_exception
@@ -65,14 +63,13 @@ class block_competvetsuivi extends block_base {
         $matrixid = utils::get_matrixid_for_user($user->id);
 
         if ($matrixid) {
-
             $compidparamname = local_competvetsuivi\renderable\competency_progress_overview::PARAM_COMPID;
             $currentcompid = optional_param($compidparamname, 0, PARAM_INT);
 
             $matrix = new \local_competvetsuivi\matrix\matrix($matrixid);
             $userdata = local_competvetsuivi\userdata::get_user_data($user->email);
             $matrix->load_data();
-            $strandlist = array(matrix::MATRIX_COMP_TYPE_KNOWLEDGE, matrix::MATRIX_COMP_TYPE_ABILITY);
+            $strandlist = [matrix::MATRIX_COMP_TYPE_KNOWLEDGE, matrix::MATRIX_COMP_TYPE_ABILITY];
             $lastseenue = local_competvetsuivi\userdata::get_user_last_ue_name($user->email);
             $currentsemester = ueutils::get_current_semester_index($lastseenue, $matrix);
             $currentcomp = null;
@@ -81,12 +78,12 @@ class block_competvetsuivi extends block_base {
             }
 
             $progressoverview = new \local_competvetsuivi\renderable\competency_progress_overview(
-                    $currentcomp,
-                    $matrix,
-                    $strandlist,
-                    $userdata,
-                    $currentsemester,
-                    $user->id
+                $currentcomp,
+                $matrix,
+                $strandlist,
+                $userdata,
+                $currentsemester,
+                $user->id
             );
             $renderer = $this->page->get_renderer('local_competvetsuivi');
             $this->content->text = $renderer->render($progressoverview);
@@ -95,7 +92,6 @@ class block_competvetsuivi extends block_base {
         }
 
         return $this->content;
-
     }
 
     /**
@@ -103,7 +99,7 @@ class block_competvetsuivi extends block_base {
      * @return array|bool[]
      */
     public function applicable_formats() {
-        return array('my' => true);
+        return ['my' => true];
     }
 
     /**

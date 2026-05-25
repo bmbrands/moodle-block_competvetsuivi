@@ -24,34 +24,34 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$capabilities = array(
+$capabilities = [
 
-        'block/competvetsuivi:myaddinstance' => array(
+        'block/competvetsuivi:myaddinstance' => [
                 'captype' => 'write',
                 'contextlevel' => CONTEXT_SYSTEM,
-                'archetypes' => array(
-                        'user' => CAP_ALLOW
-                ),
+                'archetypes' => [
+                        'user' => CAP_ALLOW,
+                ],
 
-                'clonepermissionsfrom' => 'moodle/my:manageblocks'
-        ),
+                'clonepermissionsfrom' => 'moodle/my:manageblocks',
+        ],
 
-        'block/competvetsuivi:addinstance' => array(
+        'block/competvetsuivi:addinstance' => [
                 'captype' => 'write',
                 'contextlevel' => CONTEXT_BLOCK,
-                'archetypes' => array(
-                        'manager' => CAP_ALLOW
-                ),
-                'clonepermissionsfrom' => 'moodle/site:manageblocks'
-        ),
+                'archetypes' => [
+                        'manager' => CAP_ALLOW,
+                ],
+                'clonepermissionsfrom' => 'moodle/site:manageblocks',
+        ],
 
-        'block/competvetsuivi:canseeother' => array(
+        'block/competvetsuivi:canseeother' => [
                 'captype' => 'read',
                 'contextlevel' => CONTEXT_BLOCK,
-                'archetypes' => array(
+                'archetypes' => [
                         'editingteacher' => CAP_ALLOW,
                         'teacher' => CAP_ALLOW,
-                        'manager' => CAP_ALLOW
-                ),
-        ),
-);
+                        'manager' => CAP_ALLOW,
+                ],
+        ],
+];

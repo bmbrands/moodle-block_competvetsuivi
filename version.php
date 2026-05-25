@@ -30,6 +30,6 @@ $plugin->version = 2019091404;
 $plugin->requires = 2018051700;
 $plugin->maturity = MATURITY_RC;
 
-$plugin->dependencies = array(
+$plugin->dependencies = [
         'local_competvetsuivi' => ANY_VERSION,
-);
+];
